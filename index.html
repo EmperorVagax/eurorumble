@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <script>window.FILES=["./assets/physics-11cbc1cf.wasm","./assets/physics-B3QriipC.js","./assets/three-3hJ1_2_f.js","./assets/main-CvbqRW6Y.js","./assets/helpers-CDFia9A9.js"]</script>
+
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EuroRumble</title>
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAAYFBMVEUAAAD///8oSMjgKBAQGGj42Cj4iBD4+JiYCBgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAWhJfbAAAAIHRSTlMA//////////8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAORL9MUAAADESURBVHjajZMJDgMhCEUVlXr/E/eLFlnSdj4xZXkCzcyU8lQ1KtW7VyRqf3lFAsDw5glMGLhmDzli1aOB+DUBZlugQ5YdogAtqa9D1o6DkeMDHP8COgHJ3rWZBVhsJa1/gZ1jAdS/SwLYkgnXNztykp/QOBqFFRg5e3b9e4dQR4dAuPpqkET+Sf0HJnI4RPu3TbJvw+0ggLYwrxtuieHe8Zr/k5oly15gHsmj0uABUHUH+qj7oCQCgA3yh4muLsifdgzKG5J+C3c3Cma6AAAAAElFTkSuQmCC">
+  <script type="module" crossorigin src="./assets/index-DRw7oX_Y.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DhLGLyoi.css">
+</head>
+<body class="waiting">
+<canvas id="view"></canvas>
+<canvas id="minds" hidden></canvas>
+<div id="bubbles"></div>
+<canvas id="splash" hidden></canvas>
+<div id="scope" hidden></div>
+<div id="tv" hidden><canvas id="tv-logo"></canvas><canvas id="tv-rec"></canvas><canvas id="tv-time"></canvas><div><canvas id="tv-live"></canvas><canvas id="tv-head"></canvas></div></div>
+<!-- The red of being hurt stays behind everything you need to read. -->
+<canvas id="low" hidden></canvas>
+<canvas id="hurt" hidden></canvas>
+<canvas id="map" hidden></canvas>
+<canvas id="bigmap" hidden></canvas>
+<div id="task" hidden><canvas></canvas><span></span></div>
+<canvas id="goal" hidden></canvas>
+<div id="cross"><i></i><i></i><i></i><i></i></div>
+<canvas id="aimed" hidden></canvas>
+<div id="mark" hidden></div>
+<div id="nades"></div>
+<canvas id="nadeword" hidden></canvas>
+<canvas id="fire"></canvas>
+<div id="feed"></div>
+<div id="rec" hidden></div>
+<div id="hit"><i></i><i></i><i></i><i></i></div>
+<div id="kill"><i></i><i></i><i></i><i></i><span></span></div>
+<div id="earned"><canvas id="points" hidden></canvas></div>
+<div id="board" hidden><h2>Leaderboard</h2><table><thead><tr><th>Name</th><th>Team</th><th>Role</th><th>Kills</th><th>Deaths</th><th>K/D</th><th>Assists</th><th>Points</th></tr></thead><tbody></tbody></table><p></p></div>
+<div id="hack" hidden><span></span><div><i></i></div></div>
+<div id="radial" hidden><i></i></div>
+<div id="use" hidden><b>F</b><span></span></div>
+<canvas id="tickets" hidden></canvas>
+<div id="match" hidden></div>
+<div id="news" hidden></div>
+<canvas id="stamp" hidden></canvas>
+<canvas id="radio" hidden></canvas>
+<div id="unseen" hidden></div>
+<div id="perf" hidden><h2>Performance</h2><table><thead><tr><th>Milliseconds per frame</th><th>Average</th><th>Worst 5%</th><th></th></tr></thead><tbody></tbody></table><p></p><p></p><p></p></div>
+<canvas id="lowword" hidden></canvas>
+<div id="died" hidden><strong></strong><p></p><p></p></div>
+<div id="hud">
+  <div><div id="zone" hidden><b></b><span></span></div><canvas id="health" hidden></canvas></div>
+  <div><div id="status" hidden></div><div id="tools"></div><canvas id="ammo" hidden></canvas></div>
+</div>
+<!-- Each `section` in #pages is a page of the menu; `src/ui/panel.ts` makes its tab from `data-tab`, and `data-group` starts a new group. -->
+<div id="replay" hidden><div>
+  <div id="rp-deaths"></div>
+  <input id="rp-at" type="range" min="0" step="0.05" aria-label="Moment">
+  <p><button id="rp-back" aria-label="5 seconds back"></button><button id="rp-play" aria-label="Play or pause"></button><button id="rp-on" aria-label="5 seconds on"></button><button id="rp-speed" aria-label="Speed"></button><button id="rp-you" aria-label="Go to me"></button><button id="rp-close" aria-label="Close"></button><span id="rp-time"></span></p>
+  <div id="rp-help"></div>
+</div></div>
+<aside id="panel">
+  <h1 data-pixels="EuroRumble"></h1>
+  <div id="go" class="row"><button id="play">Click to fly</button><button id="walk">Enter on foot (M)</button><button id="reporter">War reporter</button></div>
+  <button id="rewind">Watch a replay</button>
+  <div id="menu">
+    <nav id="tabs" role="tablist" aria-label="Options" aria-orientation="vertical"></nav>
+    <div id="pages">
+      <section id="p-sound" data-tab="Sound" data-group="Options">
+        <label>Volume <output></output><input id="volume" type="range" min="0" max="1" step="0.05" data-unit="%"></label>
+        <label>Music <output></output><input id="music" type="range" min="0" max="1" step="0.05" data-unit="%"></label>
+        <label class="switch"><input id="ps1" type="checkbox" checked><span>PS1 sound</span></label>
+      </section>
+      <section id="p-picture" data-tab="Picture">
+        <label class="switch"><input id="auto" type="checkbox" checked><span>Lower quality when slow</span></label>
+        <label>Render scale <output></output><input id="quality" type="range" min="0.5" max="2" step="0.25"></label>
+        <label>Lamps with shadows <output></output><input id="shadows" type="range" min="0" max="3" step="1"></label>
+        <label>Max debris <output></output><input id="debris" type="range" min="200" max="2000" step="100"></label>
+      </section>
+      <section id="p-controls" data-tab="Controls">
+        <label>Mouse sensitivity <output></output><input id="mouse" type="range" min="0.2" max="3" step="0.1" data-unit="%"></label>
+        <label class="switch"><input id="holdcrouch" type="checkbox"><span>Hold C to crouch</span></label>
+        <dl id="keys"></dl>
+      </section>
+      <section id="p-weather" data-tab="Weather" data-group="Game">
+        <label>Day to night <output></output><input id="night" type="range" min="0" max="1" step="0.05"></label>
+        <label>Weather<select id="weather"><option value="0">Random each match</option><option value="5">Overcast</option><option value="1">Clear</option><option value="2">Rain</option><option value="3">Thunderstorm</option><option value="4">Fog</option></select></label>
+      </section>
+      <section id="p-match" data-tab="Match">
+        <label class="switch"><input id="boss1" type="checkbox"><span>Team 1 has a commander</span></label>
+        <label class="switch"><input id="boss2" type="checkbox"><span>Team 2 has a commander</span></label>
+        <p class="note">Changing these starts a new match.</p>
+        <label>Team 1 soldiers <output></output><input id="team1" type="range" min="0" max="30" step="1"></label>
+        <label>Team 2 soldiers <output></output><input id="team2" type="range" min="0" max="30" step="1"></label>
+        <label>Civilians <output></output><input id="people" type="range" min="0" max="80" step="5"></label>
+        <label>Buildings <output></output><input id="count" type="range" min="1" max="9" step="1"></label>
+        <label>Map<select id="town"><option value="canal">Canal Town</option><option value="town">Wide streets</option><option value="city">Old city</option></select></label>
+        <label>City seed<input id="seed" type="number" min="0" max="999999"></label>
+        <div class="row"><button id="rebuild">Rebuild (B)</button><button id="fresh">New city (N)</button></div>
+      </section>
+      <section id="p-soldiers" data-tab="Soldiers" data-group="Debug">
+        <label class="switch"><input id="sprint" type="checkbox"><span>Soldiers can sprint</span></label>
+        <label class="switch"><input id="think" type="checkbox"><span>Thoughts of soldiers and commanders</span><kbd>I</kbd></label>
+        <label class="switch"><input id="invisible" type="checkbox"><span>You are invisible</span><kbd>U</kbd></label>
+        <h2>Spawn a squad</h2>
+        <div class="row"><button id="spawn1">Team 1 (J)</button><button id="spawn2">Team 2 (K)</button></div>
+        <h2>Capture a building</h2>
+        <p id="inview"></p>
+        <div class="row"><button id="capture1">Send Team 1</button><button id="capture2">Send Team 2</button></div>
+      </section>
+      <section id="p-handyman" data-tab="Handyman">
+        <button id="handyman">Spawn the 90s handyman</button>
+        <label class="switch"><input id="hm-walk" type="checkbox" checked><span>Walks around</span></label>
+        <label class="switch"><input id="hm-job" type="checkbox" checked><span>Boards up holes</span></label>
+        <h2>Clothes</h2>
+        <button id="hm-head"></button>
+        <button id="hm-top"></button>
+        <button id="hm-legs"></button>
+        <button id="hm-mix">Random mix</button>
+      </section>
+      <section id="p-blasts" data-tab="Blasts">
+        <label>Blast radius <output></output><input id="radius" type="range" min="1.5" max="7" step="0.1"></label>
+        <label>Blast power <output></output><input id="power" type="range" min="0.4" max="3" step="0.1"></label>
+        <label class="switch"><input id="stress" type="checkbox"><span>Stress in buildings</span><kbd>V</kbd></label>
+      </section>
+      <section id="p-testing" data-tab="Testing">
+        <label class="switch"><input id="perfbtn" type="checkbox"><span>Performance</span><kbd>L</kbd></label>
+        <label class="switch"><input id="record" type="checkbox"><span>Record session</span><kbd>F8: mark</kbd></label>
+        <p class="note" id="recnote">Switch it off to download the recording. Closing the tab first loses it.</p>
+        <h2>Time</h2>
+        <label class="switch"><input id="slow" type="checkbox"><span>Slow motion</span><kbd>T</kbd></label>
+        <label class="switch"><input id="pause" type="checkbox"><span>Pause</span><kbd>P</kbd></label>
+        <button id="step">Single step (O)</button>
+      </section>
+    </div>
+  </div>
+  <div class="row"><button id="reset">Reset this page</button><button id="resetall">Reset everything</button></div>
+</aside>
+<div id="brains" hidden></div>
+<section id="mindbox" hidden>
+  <h2>Soldier log</h2>
+  <p><i class="see"></i>sees enemy <i class="last"></i>last known spot <i class="tip"></i>heard or told</p>
+  <p>Bars: <span class="hp">health</span>, <span class="pin">pinned down</span></p>
+  <div id="mindlog"></div>
+</section>
+<!-- Only for when the title screen (`src/ui/intro.ts`) is off. -->
+<div id="start" hidden><div><h1 data-pixels="EuroRumble" data-size="4"></h1><button id="startcommand" data-pixels="Command Team 2" data-ink="#fff" hidden></button><button id="startfoot" data-pixels="Play as Team 2" data-ink="#fff"></button><button id="startfly" data-pixels="Fly around" data-ink="#fff"></button></div></div>
+<canvas id="version"></canvas>
+<div id="loading"></div>
+</body>
+</html>
