@@ -1,13 +1,13 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <script>window.FILES=["./assets/physics-11cbc1cf.wasm","./assets/physics-B3QriipC.js","./assets/three-CnVjCB9R.js","./assets/main-ClXy4V8J.js","./assets/helpers-Cuj9daq3.js"]</script>
+  <script>window.FILES=["./assets/physics-11cbc1cf.wasm","./assets/physics-B3QriipC.js","./assets/three-CnVjCB9R.js","./assets/main-DOVtw_2a.js","./assets/helpers-Cuj9daq3.js"]</script>
 
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>EuroRumble</title>
 <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAAYFBMVEUAAAD///8oSMjgKBAQGGj42Cj4iBD4+JiYCBgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAWhJfbAAAAIHRSTlMA//////////8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAORL9MUAAADESURBVHjajZMJDgMhCEUVlXr/E/eLFlnSdj4xZXkCzcyU8lQ1KtW7VyRqf3lFAsDw5glMGLhmDzli1aOB+DUBZlugQ5YdogAtqa9D1o6DkeMDHP8COgHJ3rWZBVhsJa1/gZ1jAdS/SwLYkgnXNztykp/QOBqFFRg5e3b9e4dQR4dAuPpqkET+Sf0HJnI4RPu3TbJvw+0ggLYwrxtuieHe8Zr/k5oly15gHsmj0uABUHUH+qj7oCQCgA3yh4muLsifdgzKG5J+C3c3Cma6AAAAAElFTkSuQmCC">
-  <script type="module" crossorigin src="./assets/index-DjHbhlo7.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-CmQvji0M.css">
+  <script type="module" crossorigin src="./assets/index-D3zCmvic.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DQPnYQFh.css">
 </head>
 <body class="waiting">
 <canvas id="view"></canvas>
@@ -23,6 +23,7 @@
 <canvas id="bigmap" hidden></canvas>
 <div id="task" hidden><canvas></canvas><span></span></div>
 <canvas id="goal" hidden></canvas>
+<canvas id="chief" hidden></canvas>
 <div id="cross"><i></i><i></i><i></i><i></i></div>
 <canvas id="aimed" hidden></canvas>
 <div id="mark" hidden></div>
@@ -48,7 +49,7 @@
 <canvas id="lowword" hidden></canvas>
 <div id="died" hidden><strong></strong><p></p><p></p></div>
 <div id="hud">
-  <div><div id="zone" hidden><b></b><span></span></div><canvas id="health" hidden></canvas></div>
+  <div><div id="zone" hidden><b></b><span></span></div><canvas id="stamina" hidden></canvas><canvas id="health" hidden></canvas></div>
   <div><div id="status" hidden></div><div id="tools"></div><canvas id="ammo" hidden></canvas></div>
 </div>
 <!-- Each `section` in #pages is a page of the menu; `src/ui/panel.ts` makes its tab from `data-tab`, and `data-group` starts a new group. -->
@@ -145,6 +146,8 @@
 <!-- Only for when the title screen (`src/ui/intro.ts`) is off. -->
 <div id="start" hidden><div><h1 data-pixels="EuroRumble" data-size="4"></h1><button id="startcommand" data-pixels="Command Team 2" data-ink="#fff" hidden></button><button id="startfirst" data-pixels="First mission" data-ink="#fff"></button><button id="startfoot" data-pixels="Play as Team 2" data-ink="#fff"></button><button id="startfly" data-pixels="Fly around" data-ink="#fff"></button><p data-pixels="© 2027 EuroRumble. All rights reserved." data-size="1" data-ink="#c9c5bc"></p></div></div>
 <canvas id="skip"></canvas>
+<div id="veil"></div>
+<canvas id="proceed"></canvas>
 <canvas id="version"></canvas>
 <div id="loading"></div>
 </body>
